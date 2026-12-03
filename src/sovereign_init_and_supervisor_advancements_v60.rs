@@ -1,6 +1,6 @@
 //! Sovereign Init Systems, Supervisors, Schedulers & Timers Advancements V60
 //!
-//! Complete, high-performance, `#![no_std]` / `alloc` compatible native implementation inspired by leading
+//! Complete, high-performance, `#![no_std]` / `alloc` compatible native implementation SigmaOS-native component
 //! Linux, BSD, macOS, and Android init systems, service supervisors, timers, and scheduled job engines:
 //! - **systemd (V60)**: Dynamic drop-in directory evaluator (`/etc/systemd/system/*.service.d/*.conf`), transient resource cgroup slice controller (`systemd-run --slice`), and Journald structured binary streaming frame generator.
 //! - **OpenRC (V60)**: OpenRC runlevel stacked cascading dependency solver, parallel service startup concurrency governor, and `/etc/conf.d/` environment variable override merger.

@@ -1,6 +1,6 @@
 //! Sovereign Init Systems, Supervisors, Schedulers & Timers Advancements V76
 //!
-//! Complete, high-performance `#![no_std]` / `alloc` compatible native implementation inspired by leading
+//! Complete, high-performance `#![no_std]` / `alloc` compatible native implementation SigmaOS-native component
 //! Linux, BSD, macOS, and Android init systems, service supervisors, timers, and scheduled job engines:
 //! - **systemd (V76)**: Dynamic Unit State Machine (`Inactive`, `Activating`, `Active`, `Deactivating`, `Failed`, `Reloading`), Cgroup v2 resource limits calculation (`MemoryMax`, `CPUQuota`, `TasksMax`, `IOWeight`), socket activation matrix with `sd_listen_fds` pass-through simulation, and `sd_journal` structured event streaming with cursor generation.
 //! - **OpenRC (V76)**: `/etc/rc.conf` global directive configuration parser, runlevel dependency graph solver with cycle detection (`need`, `use`, `after`, `before`, `provide`), and `rc-status` runlevel service health inspector.

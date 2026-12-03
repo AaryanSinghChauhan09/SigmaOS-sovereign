@@ -1,6 +1,6 @@
 //! Sovereign Init Systems, Supervisors, Schedulers & Timers Advancements V67
 //!
-//! Complete, high-performance, `#![no_std]` / `alloc` compatible native implementation inspired by leading
+//! Complete, high-performance, `#![no_std]` / `alloc` compatible native implementation SigmaOS-native component
 //! Linux, BSD, macOS, and Android init systems, service supervisors, timers, and scheduled job engines:
 //! - **systemd (V67)**: Socket activation `SD_LISTEN_FDS_START`, `sd_notify` state parser & watchdog interval evaluator, unit dependency topological sorter with cycle detection, cgroup v2 pressure threshold evaluator.
 //! - **OpenRC (V67)**: Multi-runlevel transition state machine (`sysinit`, `boot`, `default`, `shutdown`), parallel dependency sorter, `/etc/conf.d/` environment override merger, `rc-status` query formatter.

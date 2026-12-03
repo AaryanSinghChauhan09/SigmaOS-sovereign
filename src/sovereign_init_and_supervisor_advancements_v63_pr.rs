@@ -1,6 +1,6 @@
 //! Sovereign Init Systems, Supervisors, Schedulers & Timers Advancements V63 PR Suite
 //!
-//! Complete, high-performance, `#![no_std]` / `alloc` compatible native implementation inspired by leading
+//! Complete, high-performance, `#![no_std]` / `alloc` compatible native implementation SigmaOS-native component
 //! Linux, BSD, macOS, and Android init systems, service supervisors, timers, and scheduled job engines:
 //! - **systemd (V63)**: Unit dependency graph topological sorting & cycle detection (`After=`, `Requires=`, `Wants=`), `sd_notify` status protocol & watchdog ping evaluator (`READY=1`, `WATCHDOG_USEC=`), zero-downtime socket activation file descriptor passing (`SD_LISTEN_FDS_START`), and cgroup v2 pressure stall threshold monitoring.
 //! - **OpenRC (V63)**: Multi-runlevel transition state machine (`sysinit`, `boot`, `default`, `shutdown`), Gentoo `/etc/init.d/` `depend()` block parser (`need`, `use`, `provide`, `before`, `after`), and `rc-status` query & control router.

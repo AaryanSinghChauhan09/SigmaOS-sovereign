@@ -1,6 +1,6 @@
 //! Core Userland Supervisors, Init Systems, Timers & Schedulers Parity & PR Engine
 //!
-//! Provides native parity engines and Pull Request proposal generators inspired by landmark
+//! Provides native parity engines and Pull Request proposal generators SigmaOS-native component
 //! Linux and BSD init systems, service supervisors, timers, and scheduled job engines:
 //! - **systemd**: Socket activation, cgroups v2 resource limits, `sd_notify` protocol, unit dependency graphs (Wants/Requires/After/Before), Journald structured logging.
 //! - **OpenRC**: Gentoo OpenRC runlevel dependency graphs (sysinit, boot, default, shutdown), parallel dependency resolution, `/etc/init.d/` service script handling.

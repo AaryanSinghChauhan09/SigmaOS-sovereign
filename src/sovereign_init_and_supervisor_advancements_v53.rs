@@ -1,6 +1,6 @@
 //! Sovereign Init Systems, Supervisors, Schedulers & Timers Advancements V53
 //!
-//! Complete, high-performance, no_std compatible native implementation inspired by leading
+//! Complete, high-performance, no_std compatible native implementation SigmaOS-native component
 //! Linux, BSD, macOS, and Android init systems, service supervisors, timers, and scheduled job engines:
 //! - **systemd (V53)**: D-Bus method call wire parser for PID 1 (`org.freedesktop.systemd1.Manager`), systemd unit generators (`/usr/lib/systemd/system-generators/`), transient unit creation (`systemd-run`), and watchdog timeout watchdog_usec tracking with SIGABRT force restarts.
 //! - **OpenRC (V53)**: `supervise-daemon` process supervisor lifecycle with respawn backoff, `/etc/default/` & `/etc/sysconfig/` shell environment parser, and multiplexed service instance resolution (`net.eth0` -> `net.lo`).

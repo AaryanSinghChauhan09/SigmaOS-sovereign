@@ -1,6 +1,6 @@
 //! Sovereign Init Systems, Supervisors, Schedulers & Timers Advancements V52
 //!
-//! Complete, high-performance, no_std compatible native implementation inspired by leading
+//! Complete, high-performance, no_std compatible native implementation SigmaOS-native component
 //! Linux and BSD init systems, service supervisors, timers, and scheduled job engines:
 //! - **systemd**: Socket activation, cgroups v2 PSI & resource limits, `sd_notify` protocol, unit dependency graphs with rollback, Journald binary stream protocol.
 //! - **OpenRC**: Gentoo OpenRC runlevel dependency graphs (`sysinit`, `boot`, `default`, `shutdown`), `/etc/init.d/` `depend()` headers, stacked runlevel cascading.
