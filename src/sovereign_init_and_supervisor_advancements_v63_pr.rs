@@ -316,7 +316,7 @@ impl RunitS6AdvancementsV63Engine {
         let delay = base_sec.saturating_mul(1 << (restart_count.min(10) - 1));
         let capped = delay.min(max_sec);
         // Simple 10% jitter offset
-        let jitter = (seed % 3) as u32;
+        let jitter = seed % 3;
         capped.saturating_add(jitter)
     }
 

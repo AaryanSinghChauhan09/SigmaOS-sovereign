@@ -328,7 +328,7 @@ impl LaunchdAndroidInitAdvancementsV60Engine {
         prop_val: &str,
         current_props: &BTreeMap<String, String>,
     ) -> bool {
-        current_props.get(prop_key).map_or(false, |v| v == prop_val)
+        current_props.get(prop_key).is_some_and(|v| v == prop_val)
     }
 
     /// Evaluate macOS `launchd` path state KeepAlive monitor (`PathState` dictionary).
@@ -498,10 +498,10 @@ impl SovereignInitAndSupervisorAdvancementsV60Suite {
             .parse_timer_stamp_file("TIMER_NAME=daily.timer\nLAST_TRIGGER_USEC=5000\n");
 
         !dropins.is_empty()
-            && merged_env.get("PORT").map_or(false, |v| v == "8080")
+            && merged_env.get("PORT").is_some_and(|v| v == "8080")
             && sv_list.len() == 2
             && sysinit_ok
-            && bsd_merged.get("PORT").map_or(false, |v| v == "8080")
+            && bsd_merged.get("PORT").is_some_and(|v| v == "8080")
             && prop_ok
             && stamp.is_some()
     }
@@ -531,7 +531,7 @@ mod tests {
         assert_eq!(slice, "/sys/fs/cgroup/system.slice/nginx.service");
 
         let frame = engine.format_journald_stream_frame(1000000, "Service started");
-        assert!(frame.len() > 0);
+        assert!(!frame.is_empty());
     }
 
     #[test]

@@ -428,20 +428,20 @@ impl LaunchdAndroidInitAdvancementsV53Engine {
                 continue;
             }
 
-            if line.starts_with("on ") {
+            if let Some(val) = line.strip_prefix("on ") {
                 if let Some(b) = current_block.take() {
                     blocks.push(b);
                 }
                 current_block = Some(AndroidInitBlockV53 {
-                    trigger_or_name: line[3..].trim().to_string(),
+                    trigger_or_name: val.trim().to_string(),
                     is_service: false,
                     commands_or_args: Vec::new(),
                 });
-            } else if line.starts_with("service ") {
+            } else if let Some(val) = line.strip_prefix("service ") {
                 if let Some(b) = current_block.take() {
                     blocks.push(b);
                 }
-                let parts: Vec<&str> = line[8..].trim().split_whitespace().collect();
+                let parts: Vec<&str> = val.split_whitespace().collect();
                 let name = parts.first().unwrap_or(&"unknown").to_string();
                 current_block = Some(AndroidInitBlockV53 {
                     trigger_or_name: name,
@@ -650,12 +650,12 @@ impl SovereignInitAndSupervisorAdvancementsV53Suite {
             .parse_system_crontab("SHELL=/bin/bash\n0 * * * * root /bin/backup\n");
 
         dbus_ok
-            && openrc_env.get("PORT").map_or(false, |v| v == "8080")
+            && openrc_env.get("PORT").is_some_and(|v| v == "8080")
             && self.runit_s6.retrieve_held_fd(&fds, "http") == Some(4)
             && !sysv_seq.is_empty()
             && bsd_cmd.is_some()
             && !android_blocks.is_empty()
-            && cron_env.get("SHELL").map_or(false, |v| v == "/bin/bash")
+            && cron_env.get("SHELL").is_some_and(|v| v == "/bin/bash")
             && cron_recs.len() == 1
     }
 }

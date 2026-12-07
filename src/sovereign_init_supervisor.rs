@@ -108,14 +108,8 @@ impl SovereignServiceUnit {
 }
 
 /// Sovereign PID 1 Supervisor
-#[path = "sovereign_init_and_supervisor_advancements_v63.rs"]
-mod sovereign_init_and_supervisor_advancements_v63;
-
-#[path = "sovereign_init_and_supervisor_advancements_v67.rs"]
-pub mod sovereign_init_and_supervisor_advancements_v67;
-
-use sovereign_init_and_supervisor_advancements_v63::*;
-use sovereign_init_and_supervisor_advancements_v67::SovereignInitAndSupervisorAdvancementsV67Suite;
+use crate::sovereign_init_and_supervisor_advancements_v63::*;
+use crate::sovereign_init_and_supervisor_advancements_v67::SovereignInitAndSupervisorAdvancementsV67Suite;
 
 pub struct SovereignInitSupervisor {
     pub next_pid: AtomicU32,
@@ -293,15 +287,9 @@ impl SovereignInitSupervisor {
     pub fn reap_child_process(&mut self, pid: u32, exit_code: i32) -> Option<ServiceState> {
         self.total_reaped_zombies.fetch_add(1, Ordering::SeqCst);
 
-        let service_name = match self.pid_map.remove(&pid) {
-            Some(n) => n,
-            None => return None, // Untracked orphaned process reaped
-        };
+        let service_name = self.pid_map.remove(&pid)?;
 
-        let unit = match self.services.get_mut(&service_name) {
-            Some(u) => u,
-            None => return None,
-        };
+        let unit = self.services.get_mut(&service_name)?;
 
         unit.pid = None;
         unit.last_exit_code = Some(exit_code);
@@ -340,6 +328,12 @@ impl SovereignInitSupervisor {
         unit.state = ServiceState::Stopped;
         unit.status_message = String::from("Stopped by administrator");
         Ok(())
+    }
+}
+
+impl Default for SovereignInitSupervisor {
+    fn default() -> Self {
+        Self::new()
     }
 }
 

@@ -104,10 +104,10 @@ impl SystemdInspirationsPrEngine {
             let line = line.trim();
             if line == "READY=1" {
                 status = Some(SystemdServiceStatus::Active);
-            } else if line.starts_with("STATUS=") {
-                status_msg = Some(line[7..].to_string());
-            } else if line.starts_with("MAINPID=") {
-                if let Ok(p) = line[8..].parse::<u32>() {
+            } else if let Some(val) = line.strip_prefix("STATUS=") {
+                status_msg = Some(val.to_string());
+            } else if let Some(val) = line.strip_prefix("MAINPID=") {
+                if let Ok(p) = val.parse::<u32>() {
                     main_pid = Some(p);
                 }
             } else if line == "RELOADING=1" {
@@ -157,8 +157,8 @@ impl SystemdInspirationsPrEngine {
     pub fn parse_watchdog_usec(&self, payload: &str) -> Option<u64> {
         for line in payload.lines() {
             let line = line.trim();
-            if line.starts_with("WATCHDOG_USEC=") {
-                if let Ok(usec) = line[14..].parse::<u64>() {
+            if let Some(val) = line.strip_prefix("WATCHDOG_USEC=") {
+                if let Ok(usec) = val.parse::<u64>() {
                     return Some(usec);
                 }
             }
@@ -260,12 +260,12 @@ impl OpenRcInspirationsPrEngine {
                 } else if let Some((_, val)) = line.split_once(' ') {
                     service_name = val.trim().to_string();
                 }
-            } else if line.starts_with("need ") {
-                for dep in line[5..].split_whitespace() {
+            } else if let Some(val) = line.strip_prefix("need ") {
+                for dep in val.split_whitespace() {
                     need.push(dep.to_string());
                 }
-            } else if line.starts_with("use ") {
-                for dep in line[4..].split_whitespace() {
+            } else if let Some(val) = line.strip_prefix("use ") {
+                for dep in val.split_whitespace() {
                     use_deps.push(dep.to_string());
                 }
             }
@@ -417,10 +417,10 @@ impl RunitS6InspirationsPrEngine {
 
     /// Match log entry against s6-log filter directive prefix (`+` include, `-` exclude).
     pub fn match_s6_log_filter(&self, filter_rule: &str, log_message: &str) -> bool {
-        if filter_rule.starts_with('+') {
-            log_message.contains(&filter_rule[1..])
-        } else if filter_rule.starts_with('-') {
-            !log_message.contains(&filter_rule[1..])
+        if let Some(rule) = filter_rule.strip_prefix('+') {
+            log_message.contains(rule)
+        } else if let Some(rule) = filter_rule.strip_prefix('-') {
+            !log_message.contains(rule)
         } else {
             true
         }
@@ -830,6 +830,7 @@ impl CronAnacronTimersAtPrEngine {
     }
 
     /// Evaluate Vixie Cron minute-resolution schedule matcher with macro expansion (@daily, @reboot, etc.).
+    #[allow(clippy::too_many_arguments)]
     pub fn parse_and_match_cron(
         &self,
         minute_expr: &str,
@@ -860,7 +861,7 @@ impl CronAnacronTimersAtPrEngine {
             if expr.contains('/') {
                 if let Some((_, step_str)) = expr.split_once('/') {
                     if let Ok(step) = step_str.parse::<u32>() {
-                        return step > 0 && val % step == 0;
+                        return step > 0 && val.is_multiple_of(step);
                     }
                 }
             }
@@ -875,6 +876,7 @@ impl CronAnacronTimersAtPrEngine {
     }
 
     /// Evaluate Anacron catchup execution logic.
+    #[allow(clippy::too_many_arguments)]
     pub fn evaluate_anacron_job(
         &self,
         _job_id: &str,
@@ -908,7 +910,7 @@ impl CronAnacronTimersAtPrEngine {
                 current_timestamp >= last_unit_active_timestamp + *sec
             }
             SystemdTimerTrigger::OnCalendar(pattern) => {
-                !pattern.is_empty() && current_timestamp % 60 == 0
+                !pattern.is_empty() && current_timestamp.is_multiple_of(60)
             }
         }
     }
@@ -1039,7 +1041,7 @@ impl SovereignInitAndSupervisorParityPrGateway {
             for comp in &p.components_added {
                 md.push_str(&alloc::format!("  - {}\n", comp));
             }
-            md.push_str("\n");
+            md.push('\n');
         }
 
         md
@@ -1092,7 +1094,7 @@ impl SovereignInitAndSupervisorParityPrGateway {
             && openrc_ok
             && runit_st == RunitS6State::Up
             && inittab
-            && bsd_conf.get("sysd_enable").map_or(false, |v| v == "YES")
+            && bsd_conf.get("sysd_enable").is_some_and(|v| v == "YES")
             && launchd_ok
             && cron_ok
     }

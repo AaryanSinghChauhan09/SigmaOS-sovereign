@@ -5,6 +5,7 @@
 //! `sovereign_init_supervisor` implementation.
 #![no_std]
 
+#[allow(unused_imports)] // #[macro_use] is required by cfg(test) modules
 #[macro_use]
 extern crate alloc;
 

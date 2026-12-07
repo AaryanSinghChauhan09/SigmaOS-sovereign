@@ -16,7 +16,6 @@ extern crate alloc;
 use alloc::collections::{BTreeMap, BTreeSet};
 use alloc::format;
 use alloc::string::{String, ToString};
-use alloc::vec;
 use alloc::vec::Vec;
 
 /// Structured PR proposal manifest for Init & Supervisor V63 Advancements.
