@@ -97,7 +97,9 @@ impl SystemdAdvancementsV63Engine {
         Self
     }
 
-    /// Configures socket activation and returns the simulated file descriptor map.
+    /// Computes the file-descriptor map systemd socket activation would
+    /// produce for this config (fds start at SD_LISTEN_FDS_START = 3).
+    /// This is a plan/model — no sockets are bound here.
     pub fn setup_socket_activation(
         &self,
         config: &SystemdSocketActivationConfigV63,
