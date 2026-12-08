@@ -1,3 +1,4 @@
+#![forbid(unsafe_code)]
 //! SigmaOS-sovereign — Sovereign init (PID 1) and service supervisor.
 //!
 //! Extracted from the SigmaOS-system monolith. Contains the versioned
