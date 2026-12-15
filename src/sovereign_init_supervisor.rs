@@ -343,7 +343,9 @@ impl Default for SovereignInitSupervisor {
 
 #[cfg(any(test, feature = "standalone_test"))]
 mod tests {
+    #[cfg(test)]
     use super::*;
+    #[cfg(test)]
     use alloc::vec;
 
     #[test]
