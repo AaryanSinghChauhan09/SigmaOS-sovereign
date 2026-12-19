@@ -1,6 +1,6 @@
 ---
 name: sigmaos-sovereign-maintenance
-description: Maintain SigmaOS-sovereign (system): Sovereign init (PID 1) and service supervisor for SigmaOS
+description: "Maintain SigmaOS-sovereign (system): Sovereign init (PID 1) and service supervisor for SigmaOS"
 ---
 
 # SigmaOS-sovereign Maintenance & Parity Skill
