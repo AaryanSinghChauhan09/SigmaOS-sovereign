@@ -4,7 +4,7 @@ Sovereign init (PID 1) and service supervisor for SigmaOS
 
 ## Component contract
 
-- **Provides:** sovereign-init, pid1-supervisor, service-supervision
+- **Provides:** `sovereign-init`, `pid1-supervisor`, `service-supervision`
 
 ## Engineering principles
 
