@@ -20,7 +20,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Unpushed commits:** 0
 - **Registry:** declared in COMPONENTS.toml
 - **Interconnect:** `tools-sigmaos.sh` present
-- **Provides:** sovereign-init, pid1-supervisor, service-supervision
+- **Provides:** `sovereign-init`, `pid1-supervisor`, `service-supervision`
 - **Depends on:** —
 
 ## What's next
