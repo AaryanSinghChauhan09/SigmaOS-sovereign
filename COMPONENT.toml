@@ -1,6 +1,7 @@
 [component]
 name = "SigmaOS-sovereign"
 description = "Sovereign init (PID 1) and service supervisor for SigmaOS"
+license = "GPL-3.0-or-later"
 
 [contract]
 provides = ["sovereign-init", "pid1-supervisor", "service-supervision"]
