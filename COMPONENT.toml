@@ -7,4 +7,4 @@ provides = ["sovereign-init", "pid1-supervisor", "service-supervision"]
 depends_on = []
 
 [maturity]
-level = "experimental"
+status = "Alpha"
