@@ -9,4 +9,5 @@ provides = ["sovereign-init", "pid1-supervisor", "service-supervision"]
 depends_on = []
 
 [maturity]
-status = "Alpha"
+status = "Beta"
+test_evidence = "cargo test: 21 tests across supervisor/init modules; CI green (run 51386598329); clippy/fmt clean"
