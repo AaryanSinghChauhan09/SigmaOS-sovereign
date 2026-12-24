@@ -66,7 +66,8 @@ Architectural and reliability patterns inspired by mature open-source components
 
 ## What's next
 
-- **Declared maturity:** `Alpha`
+- **Declared maturity:** `Beta`
+- **Test evidence:** cargo test: 21 tests across supervisor/init modules; CI green (run 51386598329); clippy/fmt clean
 - Harden edge cases, extend differential tests against the reference behavior, and wire the component into the ISO image / dependent suites.
 - Agent entry points: `AGENTS.md` (rules), `STATUS.md` (current state + fleet connections), `COMPONENT.toml` (contract), `wiki/` (full docs).
 
