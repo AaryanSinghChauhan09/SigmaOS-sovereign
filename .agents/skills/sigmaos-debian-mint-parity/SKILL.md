@@ -10,7 +10,7 @@ Apply this skill when aligning `SigmaOS-sovereign` (`Live Image, Installer, Pres
 ## 1. Domain Parity Benchmarks (Internal Reference Only)
 
 - **Debian Benchmark:** Debian `live-build`, `mmdebstrap`, `debian-installer` `preseed.cfg`, and `trixie` suite pinning
-- **Linux Mint Benchmark:** Linux Mint `live-installer`, `mintwelcome`, `mintlocale`, and `mintstick` guided user experience
+- **Linux Mint Benchmark:** Linux Mint `live-installer`/`mintstick`, Pop!_OS `popsicle`/recovery refresh, and Bodhi minimal low-RAM live profile
 - **Contract:** `provides`: `sovereign-init`, `pid1-supervisor`, `service-supervision` · `depends_on`: none
 
 ## 2. Packaging, FHS & Identity Rules
